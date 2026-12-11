@@ -8,7 +8,7 @@ The application was exercised from the release source in an isolated workspace. 
 | HTTP smoke test | All eight backend endpoints returned successful responses with valid sample data. Through Nginx, the HTML, CSS, application JavaScript, chart library and peak-hour route responded. The summary advanced to a new five-road observation after the simulator started. |
 | Source and configuration | Python compilation and JavaScript syntax checks passed. Docker Compose rendered both the application and Jenkins definitions. Kustomize rendered the application and monitoring manifests. |
 | Deployment evidence | The project records a successful GitHub checkout and local deployment on Jenkins build 5. Its Kubernetes verification records three API replicas returning one consistent cycle with a single writer. These are earlier host checks. This release did not rerun the pipeline, deploy Kubernetes or build container images. |
-| Cloud | Terraform and Ansible sources and validation launchers are included. Historical Terraform runs disagree, and Ansible has a recorded syntax pass. Live provisioning, host execution and repeat-run idempotency are unverified. |
+| AWS deployment | Terraform created four resources. Ansible's repeat run completed with zero changes, and the dashboard served a new five-road cycle on EC2. The [AWS acceptance record](AWS_ACCEPTANCE.md) gives the provisioning and application results. |
 
 ## Reproduce the checks
 

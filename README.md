@@ -1,12 +1,19 @@
 # Intelligent Traffic Management Dashboard
 
-Five simulated road sensors take readings on the same clock. The dashboard compares vehicle counts and congestion across those roads, shows which hours were busiest in the recorded data, and lets a viewer replay a congestion episode. The DevOps component demonstrates how to update and scale the read API while a single simulator continues writing traffic history.
-
 **Digital Egypt Pioneers Initiative · DevOps · MNF5_SWD1_S1**
 
-[Academic report](docs/submission/Project_Report.pdf) · [Presentation](docs/submission/Project_Presentation.pptx) · [Editable infographic](docs/submission/Project_Infographic.pptx) · [Verification](docs/VERIFICATION.md)
+The dashboard follows five simulated roads. A Python simulator writes one traffic cycle to CSV, Flask calculates congestion and peak hours, and Nginx serves an interactive view of the results. The deployment demonstrates how several API replicas can read the same observations while one simulator keeps writing.
 
-![Project infographic showing the traffic data path, a sample reading, and the deployment and monitoring components](docs/submission/Project_Infographic.png)
+## Start here
+
+| What would you like to do? | Where to go |
+| --- | --- |
+| Run the dashboard on your computer | [Quick start with Docker Compose](#run-the-dashboard) |
+| Understand a file or find where to make a change | [File-by-file repository guide](docs/FILE_GUIDE.md) |
+| Review the graduation submission | [Report](docs/submission/Project_Report.pdf) · [Presentation](docs/submission/Project_Presentation.pptx) · [Infographic preview](docs/submission/Project_Infographic.png) · [Editable infographic](docs/submission/Project_Infographic.pptx) |
+| Review what the team tested | [Application, Jenkins and Kubernetes results](docs/VERIFICATION.md) · [Live AWS deployment results](docs/AWS_ACCEPTANCE.md) |
+
+The **development repository** is the source Jenkins checks out. The **graduation repository** is the link for DEPI evaluators. Both carry the project files and documentation. [Development repository](https://github.com/ziadwaleed1/intelligent-traffic-dashboard) · [Graduation repository](https://github.com/habib-wael/DEPI-GP)
 
 ## Run the dashboard
 
@@ -38,6 +45,13 @@ The simulator generates a timestamped cycle for Cairo, Giza, Nasr City, October 
 
 Peak-hour analysis groups retained observations by hour. Historical alerts group consecutive Heavy readings by road and break episodes across sampling gaps. These calculations describe the stored simulation. The project makes no claim to predict real city traffic.
 
+<details>
+<summary>View the graduation infographic</summary>
+
+![Project infographic showing the traffic data path, a sample reading, and the deployment and monitoring components](docs/submission/Project_Infographic.png)
+
+</details>
+
 ## API and observability
 
 | Endpoint | Purpose |
@@ -62,7 +76,7 @@ The last three endpoints belong to the backend. The default Nginx configuration 
 | Kubernetes | [Manifests](k8s/) and [deployment guide](docs/KUBERNETES.md). The supported demonstration uses Docker Desktop, a single node and shared ReadWriteOnce storage. Only the API scales horizontally. |
 | Continuous delivery | The [Jenkinsfile](Jenkinsfile) checks out the selected revision on the Windows agent, runs tests, builds revision-tagged images, deploys locally, verifies scaling and archives evidence. [Jenkins setup](docs/JENKINS.md) |
 | Monitoring | [Prometheus and Grafana configuration](monitoring/) includes API discovery, alert rules, Node Exporter and a provisioned dashboard. [Monitoring guide](docs/MONITORING.md) |
-| Cloud preparation | [Terraform](terraform/) defines EC2, a restricted SSH security group and private report storage. [Ansible](ansible/) prepares an Ubuntu host with Docker and Compose. Cloud deployment is paused. [Configuration and validation](docs/CLOUD.md) |
+| AWS deployment | Terraform provisioned an Ubuntu EC2 instance and private S3 report storage. Ansible prepared the host, then Docker Compose ran the dashboard. The verification retrieved a fresh five-road cycle through an SSH tunnel. [Cloud runbook](docs/CLOUD.md) · [AWS acceptance results](docs/AWS_ACCEPTANCE.md) |
 
 ## Test from a fresh checkout
 
@@ -78,7 +92,7 @@ With the Docker Engine running, `python tests/verify_compose.py` starts an isola
 
 ## Limitations and next steps
 
-The CSV retains all observations and several queries scan the file. Indexed storage and a retention policy are candidates for sustained workloads. The browser and API are intended for a trusted local demonstration. External access would need authentication, TLS and an access review. The optional HPA manifest requires a functioning metrics API and a separate load test. Account-specific AWS planning, provisioning and repeated Ansible runs on a live host remain unverified.
+The CSV retains all observations and several queries scan the file. Indexed storage and a retention policy are candidates for sustained workloads. The browser and API are intended for a trusted local demonstration. External access would need authentication, TLS and an access review. The optional HPA manifest requires a functioning metrics API and a separate load test. The EC2 deployment uses a loopback web port reached through an SSH tunnel. Its browser address is local to the operator.
 
 ## Team and licensing
 
