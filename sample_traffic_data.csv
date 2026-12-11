@@ -1,0 +1,26 @@
+timestamp,road_name,vehicle_count,congestion_percentage,status
+2026-12-09 07:30:00,Cairo Road,126,30.0,Normal
+2026-12-09 07:30:00,Giza Road,96,30.0,Normal
+2026-12-09 07:30:00,Nasr City Road,108,30.0,Normal
+2026-12-09 07:30:00,October Road,84,30.0,Normal
+2026-12-09 07:30:00,Haram Road,90,30.0,Normal
+2026-12-09 09:29:50,Cairo Road,290,69.0,Moderate
+2026-12-09 09:29:50,Giza Road,263,82.3,Heavy
+2026-12-09 09:29:50,Nasr City Road,293,81.5,Heavy
+2026-12-09 09:29:50,October Road,225,80.5,Heavy
+2026-12-09 09:29:50,Haram Road,207,69.0,Moderate
+2026-12-09 09:29:55,Cairo Road,298,71.0,Moderate
+2026-12-09 09:29:55,Giza Road,240,75.0,Moderate
+2026-12-09 09:29:55,Nasr City Road,270,75.0,Moderate
+2026-12-09 09:29:55,October Road,216,77.0,Moderate
+2026-12-09 09:29:55,Haram Road,213,71.0,Moderate
+2026-12-09 09:30:00,Cairo Road,302,72.0,Moderate
+2026-12-09 09:30:00,Giza Road,230,72.0,Moderate
+2026-12-09 09:30:00,Nasr City Road,299,83.0,Heavy
+2026-12-09 09:30:00,October Road,234,83.7,Heavy
+2026-12-09 09:30:00,Haram Road,216,72.0,Moderate
+2026-12-09 09:30:05,Cairo Road,315,75.0,Moderate
+2026-12-09 09:30:05,Giza Road,246,77.0,Moderate
+2026-12-09 09:30:05,Nasr City Road,287,79.7,Moderate
+2026-12-09 09:30:05,October Road,210,75.0,Moderate
+2026-12-09 09:30:05,Haram Road,225,75.0,Moderate

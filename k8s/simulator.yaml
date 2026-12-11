@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simulator
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: simulator}
+  template:
+    metadata:
+      labels: {app: simulator}
+    spec:
+      automountServiceAccountToken: false
+      initContainers:
+        - name: seed
+          image: traffic-python:local
+          imagePullPolicy: IfNotPresent
+          command: [sh, -ec]
+          args:
+            - |
+              if [ ! -e /store/traffic_data.csv ]; then
+                cp /data/traffic_data.csv /store/.seed.tmp
+                mv /store/.seed.tmp /store/traffic_data.csv
+              fi
+          volumeMounts:
+            - {name: data, mountPath: /store}
+      containers:
+        - name: simulator
+          image: traffic-python:local
+          imagePullPolicy: IfNotPresent
+          command: [python, simulator.py]
+          envFrom:
+            - configMapRef: {name: traffic-config}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+          readinessProbe:
+            exec:
+              command: [sh, -c, "test -s /data/traffic_data.csv"]
+          resources:
+            requests: {cpu: 25m, memory: 32Mi}
+            limits: {cpu: 250m, memory: 128Mi}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: traffic-data}

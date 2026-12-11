@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Traffic Monitor</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" aria-label="Traffic Monitor">
+          <svg class="road-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M11 3h10l4 26H7L11 3Z" />
+            <path d="M16 7v4m0 4v4m0 4v4" />
+          </svg>
+          <span>Traffic Monitor</span>
+        </div>
+        <div class="header-meta">
+          <span id="live-indicator" class="live-indicator is-connecting">
+            <span class="status-dot"></span>
+            <span id="live-status">Connecting</span>
+          </span>
+          <button id="replay-button" class="replay-button" type="button">Replay</button>
+          <button id="pause-replay-button" class="replay-button" type="button" hidden>Pause</button>
+          <button id="back-to-live-button" class="replay-button" type="button" hidden>Back to live</button>
+          <span class="header-divider" aria-hidden="true"></span>
+          <p class="last-reading">
+            <span>Last reading</span>
+            <time id="last-reading-time" datetime="">—</time>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard" aria-live="polite">
+      <div class="page-heading">
+        <p class="page-kicker">LIVE TRAFFIC INTELLIGENCE</p>
+        <h1>Road overview</h1>
+      </div>
+
+      <section class="summary-strip" aria-label="Traffic summary">
+        <article class="metric-card" aria-labelledby="total-vehicles-title">
+          <h2 id="total-vehicles-title">Total vehicles</h2>
+          <p id="vehicle-count" class="metric-value">Loading…</p>
+        </article>
+        <article class="metric-card" aria-labelledby="active-roads-title">
+          <h2 id="active-roads-title">Active roads</h2>
+          <p id="active-roads-count" class="metric-value">Loading…</p>
+        </article>
+        <article class="metric-card" aria-labelledby="average-congestion-title">
+          <h2 id="average-congestion-title">Avg. congestion</h2>
+          <p id="average-congestion" class="metric-value">Loading…</p>
+        </article>
+        <article class="metric-card" aria-labelledby="active-alerts-title">
+          <h2 id="active-alerts-title">Active alerts</h2>
+          <p id="active-alerts-count" class="metric-value">Loading…</p>
+        </article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel conditions-panel" aria-labelledby="roads-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="roads-title">Road conditions</h2>
+              <p>Latest complete traffic reading</p>
+            </div>
+            <div class="conditions-actions">
+              <button id="all-roads-button" class="all-roads-button" type="button" disabled>All roads</button>
+              <span class="sort-note">Highest congestion first</span>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Road</th>
+                  <th scope="col">Vehicles</th>
+                  <th scope="col">Congestion</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="roads-table-body">
+                <tr><td colspan="4">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel peak-panel" aria-labelledby="peak-hours-title">
+          <div class="chart-tabs" role="tablist" aria-label="Traffic charts">
+            <button id="peak-hours-tab" class="chart-tab is-active" type="button" role="tab" aria-selected="true">Peak hours</button>
+            <button id="live-traffic-tab" class="chart-tab" type="button" role="tab" aria-selected="false">Live traffic</button>
+          </div>
+          <div id="peak-panel-content">
+            <div class="panel-heading">
+            <div>
+              <h2 id="peak-hours-title">Peak hours</h2>
+              <p>Average recorded congestion</p>
+            </div>
+            <p id="peak-data-status" class="peak-data-status" role="status">Loading…</p>
+          </div>
+          <div id="peak-stats" class="peak-stats">
+            <p><span>Peak period</span><strong id="peak-period">—</strong></p>
+            <p><span>Records analyzed</span><strong id="records-analyzed">—</strong></p>
+          </div>
+          <div id="peak-chart-frame" class="peak-chart-frame">
+            <canvas id="peak-chart" aria-label="Average congestion by hour" role="img"></canvas>
+          </div>
+          </div>
+          <div id="live-traffic-panel-content" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2 id="traffic-history-title">All roads · Last 5 minutes</h2>
+                <p>Vehicle count from complete recorded readings</p>
+              </div>
+              <p id="traffic-history-status" class="peak-data-status" role="status"></p>
+            </div>
+            <div class="peak-chart-frame live-traffic-chart-frame">
+              <canvas id="traffic-history-chart" aria-label="Vehicle count over the last five minutes" role="img"></canvas>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section id="alert-banner" class="alert-banner" aria-label="Active traffic alerts">
+        <div class="alert-main">
+          <span id="alert-icon" class="alert-icon" aria-hidden="true">✓</span>
+          <ul id="alerts-list" class="alerts-list"><li>Loading…</li></ul>
+        </div>
+        <div class="alert-actions">
+          <span class="alert-threshold">Alert threshold &gt;80%</span>
+          <button id="alert-history-button" class="all-roads-button" type="button">View alert history</button>
+        </div>
+      </section>
+
+      <section id="alert-history-panel" class="alert-history-panel" aria-labelledby="alert-history-title" hidden>
+        <div class="panel-heading">
+          <div>
+            <h2 id="alert-history-title">Alert history</h2>
+            <p>Latest recorded congestion periods</p>
+          </div>
+          <p id="alert-history-status" class="peak-data-status" role="status"></p>
+        </div>
+        <div id="alert-history-list" class="alert-history-list"></div>
+      </section>
+
+      <p id="connection-status" class="connection-status" role="status"></p>
+    </main>
+
+    <script src="vendor/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

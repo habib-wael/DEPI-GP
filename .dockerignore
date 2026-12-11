@@ -1,0 +1,10 @@
+**
+!requirements.txt
+!app.py
+!simulator.py
+!sample_traffic_data.csv
+!frontend/
+!frontend/**
+!nginx.container.conf
+!Dockerfile
+!frontend.Dockerfile

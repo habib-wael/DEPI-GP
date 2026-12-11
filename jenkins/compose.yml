@@ -1,0 +1,25 @@
+name: traffic-ci
+services:
+  controller:
+    build: .
+    ports:
+      - "127.0.0.1:8090:8080"
+      - "127.0.0.1:9418:9418"
+    volumes:
+      - jenkins-home:/var/jenkins_home
+  source:
+    image: jenkins/jenkins:lts-jdk21
+    network_mode: service:controller
+    depends_on:
+      - controller
+    entrypoint: ["git", "-c", "safe.directory=/srv/git/traffic.git", "daemon"]
+    command: ["--reuseaddr", "--export-all", "--base-path=/srv/git", "--forbid-override=receive-pack", "/srv/git/traffic.git"]
+    volumes:
+      - type: bind
+        source: ../.git
+        target: /srv/git/traffic.git
+        read_only: true
+        bind:
+          create_host_path: false
+volumes:
+  jenkins-home:

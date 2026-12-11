@@ -1,0 +1,15 @@
+groups:
+  - name: traffic-system
+    rules:
+      - alert: TrafficApiUnavailable
+        expr: absent(up{job="traffic-api"} == 1)
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: Prometheus cannot reach any ready Traffic API replica.
+      - alert: NodeMemoryHigh
+        expr: 100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) > 90
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: Less than 10% of node memory is available.

@@ -1,0 +1,14 @@
+worker_processes 1;
+events { worker_connections 1024; }
+http {
+    default_type application/octet-stream;
+    types { text/html html; text/css css; application/javascript js; application/json json; image/svg+xml svg; image/x-icon ico; }
+    server {
+        listen 127.0.0.1:__DASHBOARD_PORT__;
+        server_name localhost;
+        root ../frontend;
+        index index.html;
+        location /api/ { proxy_pass http://127.0.0.1:__API_PORT__; proxy_http_version 1.1; proxy_set_header Host $host; }
+        location / { try_files $uri $uri/ /index.html; }
+    }
+}

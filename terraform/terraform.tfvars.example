@@ -1,0 +1,4 @@
+region           = "us-east-1"
+public_subnet_id = "subnet-REPLACE"
+key_name         = "REPLACE-with-existing-key-name"
+operator_cidr    = "192.0.2.1/32"
