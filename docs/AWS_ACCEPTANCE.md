@@ -9,5 +9,6 @@ The Intelligent Traffic Management Dashboard ran on an Ubuntu 24.04 EC2 instance
 | Ansible | The first playbook run reported `ok=7 changed=2 unreachable=0 failed=0`. The immediate repeat reported `ok=7 changed=0 unreachable=0 failed=0`. Docker daemon and Compose checks passed on both runs. |
 | Application deployment | Docker Compose started the simulator, Gunicorn backend and Nginx services on EC2. The backend passed its health check. |
 | End-to-end traffic update | The verifier retrieved dashboard HTML through Nginx over an SSH tunnel, then queried the traffic summary until it observed a new complete five-road cycle. The timestamp advanced by five seconds. The later cycle contained 888 simulated vehicles. |
+| Public HTTPS | The publication check verified a trusted certificate for the public IP, dashboard assets and a live five-road cycle. The operator can close the workstation tunnel. |
 
-Nginx published its HTTP port on the EC2 loopback interface. A browser on the operator's workstation reached it through a local SSH tunnel. The browser URL lasts for the tunnel session. The Jenkins and Kubernetes acceptance evidence covers the local cluster. The AWS run used Docker Compose.
+[Open the public dashboard](https://44.203.9.86/). On EC2, the application Nginx listens on loopback and a separate HTTPS proxy accepts public dashboard traffic. Certbot scheduled certificate renewal. The Jenkins, monitoring and Kubernetes scaling checks ran on the local cluster. EC2 runs Docker Compose.

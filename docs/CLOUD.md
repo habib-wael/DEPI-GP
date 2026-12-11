@@ -29,3 +29,11 @@ ansible-playbook -i inventory.ini --private-key ~/.ssh/traffic.pem playbook.yml
 ```
 
 The playbook prepares Docker Engine, Compose, Git and the application directory. Check that the second recap reports `changed=0`, `failed=0` and `unreachable=0`. Kubernetes deployment by Jenkins currently targets the local Docker Desktop cluster.
+
+## Reproduce the public dashboard on EC2
+
+Use the verified checkout on the prepared host. From its root, run `sudo docker compose -p depi-traffic up --build -d --wait`. Confirm that `curl -fsS http://127.0.0.1:8081/api/traffic/summary` returns a complete cycle. The application port stays on loopback.
+
+For the public demo, the operator allowed TCP 80 for ACME validation and TCP 443 for visitors. The Terraform baseline provisions SSH access for the operator. Preserve the dedicated web access configuration when reviewing infrastructure changes. On the Ubuntu host, set `PUBLIC_IP` to the instance's current public IPv4 address. Run `sudo bash scripts/public_https_host.sh check "$PUBLIC_IP"`, followed by `sudo bash scripts/public_https_host.sh enable "$PUBLIC_IP"`. The helper checks the instance identity and local application, obtains a trusted IP certificate and configures the public proxy and certificate reload hook. Verify the dashboard, its assets and a changing five-road summary from outside the host. A change of public IP requires a new certificate and a matching demo link.
+
+[Deployment evidence](AWS_ACCEPTANCE.md)

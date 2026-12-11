@@ -4,16 +4,19 @@
 
 The dashboard follows five simulated roads. A Python simulator writes one traffic cycle to CSV, Flask calculates congestion and peak hours, and Nginx serves an interactive view of the results. The deployment demonstrates how several API replicas can read the same observations while one simulator keeps writing.
 
+[Open the live traffic dashboard on AWS](https://44.203.9.86/)
+
 ## Start here
 
 | What would you like to do? | Where to go |
 | --- | --- |
 | Run the dashboard on your computer | [Quick start with Docker Compose](#run-the-dashboard) |
 | Understand a file or find where to make a change | [File-by-file repository guide](docs/FILE_GUIDE.md) |
-| Review the graduation submission | [Report](docs/submission/Project_Report.pdf) · [Presentation](docs/submission/Project_Presentation.pptx) · [Infographic preview](docs/submission/Project_Infographic.png) · [Editable infographic](docs/submission/Project_Infographic.pptx) |
+| Review the graduation submission | [Proposal](docs/submission/Project_Proposal.pdf) · [Report](docs/submission/Project_Report.pdf) · [Presentation](docs/submission/Project_Presentation.pptx) · [Infographic preview](docs/submission/Project_Infographic.png) · [Editable infographic](docs/submission/Project_Infographic.pptx) |
+| Check the DEPI requirements against the evidence | [Committee review](docs/FINAL_REVIEW.md) |
 | Review what the team tested | [Application, Jenkins and Kubernetes results](docs/VERIFICATION.md) · [Live AWS deployment results](docs/AWS_ACCEPTANCE.md) |
 
-The **development repository** is the source Jenkins checks out. The **graduation repository** is the link for DEPI evaluators. Both carry the project files and documentation. [Development repository](https://github.com/ziadwaleed1/intelligent-traffic-dashboard) · [Graduation repository](https://github.com/habib-wael/DEPI-GP)
+The private **development repository** is the source Jenkins checks out. The **graduation repository** is the link for DEPI evaluators. Both carry the project files and documentation. [Development repository](https://github.com/ziadwaleed1/intelligent-traffic-dashboard) · [Graduation repository](https://github.com/habib-wael/DEPI-GP)
 
 ## Run the dashboard
 
@@ -76,7 +79,7 @@ The last three endpoints belong to the backend. The default Nginx configuration 
 | Kubernetes | [Manifests](k8s/) and [deployment guide](docs/KUBERNETES.md). The supported demonstration uses Docker Desktop, a single node and shared ReadWriteOnce storage. Only the API scales horizontally. |
 | Continuous delivery | The [Jenkinsfile](Jenkinsfile) checks out the selected revision on the Windows agent, runs tests, builds revision-tagged images, deploys locally, verifies scaling and archives evidence. [Jenkins setup](docs/JENKINS.md) |
 | Monitoring | [Prometheus and Grafana configuration](monitoring/) includes API discovery, alert rules, Node Exporter and a provisioned dashboard. [Monitoring guide](docs/MONITORING.md) |
-| AWS deployment | Terraform provisioned an Ubuntu EC2 instance and private S3 report storage. Ansible prepared the host, then Docker Compose ran the dashboard. The verification retrieved a fresh five-road cycle through an SSH tunnel. [Cloud runbook](docs/CLOUD.md) · [AWS acceptance results](docs/AWS_ACCEPTANCE.md) |
+| AWS deployment | Terraform provisioned an Ubuntu EC2 instance and private S3 report storage. Ansible prepared the host, then Docker Compose ran the dashboard. The public HTTPS proxy serves live five-road readings from EC2. [Cloud runbook](docs/CLOUD.md) · [AWS acceptance results](docs/AWS_ACCEPTANCE.md) |
 
 ## Test from a fresh checkout
 
@@ -92,10 +95,18 @@ With the Docker Engine running, `python tests/verify_compose.py` starts an isola
 
 ## Limitations and next steps
 
-The CSV retains all observations and several queries scan the file. Indexed storage and a retention policy are candidates for sustained workloads. The browser and API are intended for a trusted local demonstration. External access would need authentication, TLS and an access review. The optional HPA manifest requires a functioning metrics API and a separate load test. The EC2 deployment uses a loopback web port reached through an SSH tunnel. Its browser address is local to the operator.
+The CSV retains all observations and several queries scan the file. Indexed storage and a retention policy are candidates for sustained workloads. The public dashboard displays synthetic traffic for anonymous viewing. The project has no operator login or access-control workflow for private traffic data. The optional HPA manifest requires a functioning metrics API and a separate load test. The EC2 public HTTPS proxy forwards approved requests to the loopback application port. The public address depends on the instance retaining its IP.
 
 ## Team and licensing
 
-DEPI DevOps group **MNF5_SWD1_S1** comprises Ziad Waleed Rafaat, Habib Wael Soliman, Ahmed Mohamed Mohamed Wally, Hani Samir Elsayed Hassan and Mohamed Fathallah Abbas Ramadan. Individual contributions are credited in the [presentation](docs/submission/Project_Presentation.pptx).
+DEPI DevOps group **MNF5_SWD1_S1**
+
+| Member | Responsibility |
+|---|---|
+| Habib Wael Soliman | Team leader and presenter; Docker, Compose and Kubernetes |
+| Ahmed Mohamed Mohamed Wally | Frontend and dashboard interactions |
+| Mohamed Fathalla Abbas Ramadan | Backend API, simulator and CSV handling |
+| Hani Samir Elsaid Hassan | AWS cloud, Terraform and Ansible |
+| Ziad Waleed Rafaat Sayed | Jenkins CI/CD pipeline and monitoring |
 
 The team has not selected a project-wide license. The vendored chart library retains its [Chart.js license](frontend/vendor/Chart.js-LICENSE.md).

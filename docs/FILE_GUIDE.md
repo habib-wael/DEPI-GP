@@ -128,3 +128,9 @@ Use this index when you know what you want to change or inspect. Paths are relat
 | [PROJECT_AUDIT.md](../PROJECT_AUDIT.md) | Initial assessment of the Windows application and the gaps identified at that stage. |
 | [PROJECT_STATUS.md](../PROJECT_STATUS.md) | Requirements and ownership tracker from development. Consult the release and cloud verification records for tested outcomes. |
 | [PROJECT_CHANGELOG.md](../PROJECT_CHANGELOG.md) | Development change record explaining fixes and integration decisions. |
+
+## Committee handover
+
+- [Final review](FINAL_REVIEW.md) maps the brief and academic guidelines to evidence.
+- [Graduation proposal](submission/Project_Proposal.pdf) defines the project scope, deliverables and team milestones.
+- [Public HTTPS helper](../scripts/public_https_host.sh) configures the Ubuntu demo proxy and the certificate reload hook. The [cloud guide](CLOUD.md) gives the prerequisites.
