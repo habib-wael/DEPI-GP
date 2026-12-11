@@ -32,7 +32,7 @@ Habib Wael Soliman leads the five-member team and presents the project.
 | Tests, acceptance procedures, defects and limitations | Report pp. 20–22 and the verification records above. |
 | User manual, results and references | Report pp. 23–24. |
 | Template presentation and defense | [Ten slides](submission/Project_Presentation.pptx) with timed speaker notes for Habib and links to the demo and code. |
-| Round 4 booklet infographic | [2560 × 1440 PNG](submission/Project_Infographic.png) and [editable one-slide PowerPoint](submission/Project_Infographic.pptx). |
+| Round 5 booklet infographic | [2560 × 1440 PNG](submission/Project_Infographic.png) and [editable one-slide PowerPoint](submission/Project_Infographic.pptx). |
 | Submission package | The separately supplied source ZIP includes the tracked project and academic artifacts. Its companion ZIP_CONTENTS.txt records extraction checks and SHA-256. |
 
 ## Administrative handover
